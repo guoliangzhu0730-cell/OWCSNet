@@ -9,8 +9,6 @@
 
 # ---- 主代码 ----
 !/OWCSNet/
-!/owcsnet-proof/
-!/老方法/
 
 # ---- 数据集构建脚本（根目录）----
 !/prepare_dataset.py
@@ -31,6 +29,8 @@
 
 # 训练产物与权重（约 27.8 GB，不入库）
 OWCSNet/run/
+# 论文图与预测可视化（用户要求仓库只保留代码）
+OWCSNet/figures/
 *.pth
 *.pt
 *.ckpt

@@ -51,13 +51,10 @@ OWCSNet/                   # 主仓库（模型 / 训练 / 推理 / 评估 / 绘
 ├── validate_qitalunwen.py / control_indomain.py / _ablate2.py / make_figures.py
 ├── train_fixmatch.py      # FixMatch 半监督（用于半监督失效分析实验）
 ├── eval_pore_iou.py / verify_ckpt_reproduce.py / plot_*.py
-├── figures/               # 论文图（Fig3-Fig7 生成结果）
 └── requirements.txt
 
 prepare_dataset.py         # 数据集构建全流程（重采样→裁条→均衡化→切块→标注→划分）
 dataset.py / config.py     # 早期数据加载配置
-老方法/                    # 早期标注工具（threshold_annotator 等）
-owcsnet-proof/             # 结果核验与统计脚本
 ```
 
 ### 环境
