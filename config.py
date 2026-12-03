@@ -44,7 +44,7 @@ class Config:
     USE_FOCAL_LOSS = False
 
     # 路径配置
-    DATA_ROOT = r'D:\MachineLearning\Deeplearning\水泥图像分割数据集\原图'
+    DATA_ROOT = r'D:\MachineLearning\Deeplearning\水泥图像分割数据集\raw_images'
     ANNOTATION_DIR = r'D:\MachineLearning\Deeplearning\水泥图像分割数据集\annotations'
     MODEL_SAVE_DIR = r'D:\MachineLearning\Deeplearning\水泥图像分割数据集\models'
     RESULT_DIR = r'D:\MachineLearning\Deeplearning\水泥图像分割数据集\results'

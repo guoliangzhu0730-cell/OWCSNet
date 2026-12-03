@@ -20,7 +20,7 @@
 !/test.py
 
 # ---- 数据与数据集 ----
-!/原图/
+!/raw_images/
 !/cement_dataset_v3/
 
 # ============================================================
@@ -71,6 +71,6 @@ owcsnet-proof/paper_results_section.md
 _thumbs*.db
 desktop.ini
 
-# Word 锁文件与原图目录中的非 TIFF 杂项
+# Word 锁文件与 raw_images 目录中的非 TIFF 杂项
 ~$*
-原图/**/*.docx
+raw_images/**/*.docx

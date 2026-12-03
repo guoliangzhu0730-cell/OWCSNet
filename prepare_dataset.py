@@ -63,7 +63,7 @@ import numpy as np
 from PIL import Image
 
 # ================================================================ config
-SRC_ROOT = Path(r"D:\MachineLearning\Deeplearning\水泥图像分割数据集\原图")
+SRC_ROOT = Path(r"D:\MachineLearning\Deeplearning\水泥图像分割数据集\raw_images")
 DST_ROOT = Path(r"D:\MachineLearning\Deeplearning\水泥图像分割数据集\cement_dataset_v3")
 MANIFEST_PATH = Path(r"D:\Claude code project\zhishiku\magnification_manifest.json")
 
