@@ -55,6 +55,9 @@ cement_dataset_v3/SegmentationClass/*
 cement_dataset_v3/qitalunwen/
 cement_dataset_v3/qitalunwen_batch2/
 
+# qfnet 划分不再入库（用户要求；本地文件保留）
+cement_dataset_v3/ImageSets/qfnet/
+
 # normal 下混入的论文图源文件（docx/ai/emf/opju 等）
 cement_dataset_v3/JPEGImages/normal/小论文10/
 
