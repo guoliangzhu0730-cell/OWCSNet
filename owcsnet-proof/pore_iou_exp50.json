@@ -1,0 +1,19 @@
+[
+  {
+    "exp": "exp50",
+    "model": "unet_resnet50",
+    "attn": "haam",
+    "split_dir": "umamba",
+    "n_val": 117,
+    "mIoU_logged": 0.925958425006972,
+    "best_epoch": 68,
+    "mIoU_reeval": 0.9259525363184955,
+    "consistent": true,
+    "PA": 0.9617424989357973,
+    "MPA": 0.9610324799179677,
+    "FWIoU": 0.9262725243919121,
+    "IoU_bg": 0.9310569597517042,
+    "IoU_pore": 0.9208481128852869,
+    "Dice_pore": 0.9587932608602666
+  }
+]

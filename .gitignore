@@ -1,0 +1,73 @@
+# ============================================================
+# 白名单式 .gitignore：默认忽略根目录所有内容，仅放行下面列出的条目
+# 这样可防止误提交 27.8GB 的训练权重、他人的论文图像、论文手稿等
+# ============================================================
+
+/*
+!/.gitignore
+!/README.md
+
+# ---- 主代码 ----
+!/OWCSNet/
+!/owcsnet-proof/
+!/老方法/
+
+# ---- 数据集构建脚本（根目录）----
+!/prepare_dataset.py
+!/dataset.py
+!/config.py
+!/gen_train_no_leak.py
+!/gen_unlabeled_json.py
+!/label_unlabeled.py
+!/test.py
+
+# ---- 数据与数据集 ----
+!/原图/
+!/cement_dataset_v3/
+
+# ============================================================
+# 放行目录内部的再排除
+# ============================================================
+
+# 训练产物与权重（约 27.8 GB，不入库）
+OWCSNet/run/
+*.pth
+*.pt
+*.ckpt
+*.rar
+
+# Python 产物
+__pycache__/
+*.pyc
+*.pyo
+.idea/
+.vscode/
+
+# cement_dataset_v3 中不入库的部分
+# - unlabeled/: 2604 张离线增强副本，可由 prepare_dataset.py 重新生成
+# - SegmentationClassVis/: 可视化冗余
+# - SegmentationClass 中增强副本的 mask：只保留 651 个 v0_orig（与核心标注集对应）
+# - qitalunwen*/: 他人论文图像（版权原因不入库）
+cement_dataset_v3/JPEGImages/unlabeled/
+cement_dataset_v3/SegmentationClassVis/
+cement_dataset_v3/SegmentationClass/*
+!cement_dataset_v3/SegmentationClass/*_v0_orig.png
+cement_dataset_v3/qitalunwen/
+cement_dataset_v3/qitalunwen_batch2/
+
+# normal 下混入的论文图源文件（docx/ai/emf/opju 等）
+cement_dataset_v3/JPEGImages/normal/小论文10/
+
+# 论文草稿（用户选择不入库；owcsnet-proof 下的技术笔记保留）
+owcsnet-proof/论文重写/
+owcsnet-proof/paper_results_section.md
+
+# 临时与日志
+*.log
+*.tmp
+_thumbs*.db
+desktop.ini
+
+# Word 锁文件与原图目录中的非 TIFF 杂项
+~$*
+原图/**/*.docx

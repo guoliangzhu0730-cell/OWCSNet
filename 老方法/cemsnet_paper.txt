@@ -1,0 +1,768 @@
+===== PAGE 1 =====
+Deep Learning-Based Adaptive Characterization Identification of 
+Cement Microstructure in Well Cement
+Xinghao Yang a, Zhiyuan Wang a, Xuerui Wang b,c,*, Zhenhao Li b,c, Yonghai Gao a, 
+Hao Li a
+a School of Petroleum Engineering, China University of Petroleum (East China), Qingdao 266555, China
+b College of computer science and technology, China University of Petroleum (East China), Qingdao 266555, China
+c Shandong Key Laboratory of Intelligent Oil & Gas Industrial Software, China University of Petroleum (East China), Qingdao 266555, China
+A R T I C L E I N F O
+Keywords:
+Cement
+Microstructural analysis
+Image segmentation
+Hybrid adaptive attention
+Semi-supervised learning
+A B S T R A C T
+Cementing slurry serves as a critical safety barrier for deep well cementing. In the gelation stage, 
+cement slurry often forms microstructural pore channels, significantly increase the risk of well­
+bore seal failure and gas leakage during cyclic injection and production. To address these chal­
+lenges, a deep learning-based adaptive characterization identification of cement microstructure is 
+proposed. This study employs environmental scanning electron microscopy (ESEM) and semi- 
+supervised image segmentation to simulate and characterize cement microstructures from a 
+microscopic perspective. Imaging cement microstructures is challenging due to blurred edges, 
+irregular feature patterns, and limited annotated data. To overcome these limitations, we propose 
+a novel image segmentation model named Cement Segmentation Network (CemSNet), which 
+integrates a hybrid adaptive attention mechanism. By combining channel and spatial self- 
+attention, CemSNet effectively captures irregular micropore distributions and enhances edge 
+definition, significantly improving the precision of segmenting fine-edge details and small fea­
+tures. To address the scarcity of labeled training data, a semi-supervised learning strategy is 
+adopted. This approach leverages consistency regularization and pseudo-labeling to utilize un­
+labeled data, thereby enhancing model robustness. With limited labeled samples, the proposed 
+method achieves a Mean Intersection over Union (MIoU) of 81.46 %, a Mean Dice coefficient of 
+89.28 %, and a pixel accuracy of 96.24 %, demonstrating high segmentation performance. 
+Furthermore, based on segmentation results and physical modeling, this study reveals that both 
+porosity and permeability decrease significantly over time, with rapid reductions in early stages 
+and slower declines thereafter. Lower water–cement ratios accelerate this reduction, leading to 
+denser microstructures. These findings offer a new perspective for evaluating the sealing per­
+formance of wells cement.
+1. Introduction
+Cement serves as the critical safety barrier in the wellbore, sealing the annular space between the formation and the casing [1,2]. A 
+schematic diagram of the wellbore structure is shown in Fig. 1. When the wellbore reaches deep levels and is exposed to 
+* Corresponding author at: College of computer science and technology, China University of Petroleum (East China), Qingdao 266555, China.
+E-mail address: ruixue0713@126.com (X. Wang). 
+Contents lists available at ScienceDirect
+Case Studies in Construction Materials
+journal homepage: www.elsevier.com/locate/cscm
+https://doi.org/10.1016/j.cscm.2026.e05903
+Received 22 October 2025; Received in revised form 27 January 2026; Accepted 15 February 2026  
+Case Studies in Construction Materials 24 (2026) e05903 
+Available online 16 February 2026 
+2214-5095/© 2026 The Authors. 
+Published by Elsevier Ltd. 
+This is an open access article under the CC BY-NC-ND license 
+( http://creativecommons.org/licenses/by-nc-nd/4.0/ ). 
+
+
+===== PAGE 2 =====
+high-temperature, high-pressure conditions [3]. These extreme environments can influence the setting rate and gel strength of cement 
+while also altering its microstructure to form channels that allow gas movement. The development of pore structures within the cement 
+sheath is a complex and unpredictable phenomenon influenced by various factors [4]. Consequently, the precise quantitative char­
+acterization of the dynamic evolution of cement microstructure, particularly the pore structure, is a fundamental prerequisite for 
+predicting and preventing engineering failures such as gas channeling, and represents a key challenge in advancing cementing design 
+towards intelligence and precision.
+In 1963, Guyvoronsky et al. initially proposed the idea of cement permeability, pointing out that gas can permeate both during the 
+consolidation process and in the already consolidated cement. In 1982, Cheung and Beirute [5] found that gas could invade the cement 
+slurry through pore structures and eventually permeate the entire cement column. Ultimately, after the cement consolidated, the pores 
+within the cement slurry gradually closed, preventing further gas migration. In 1984, Parcevau [6]further pointed out, through the 
+study of pore size distribution in cement slurry, it was discovered that interconnected pores begin to form during the early stages of 
+cement hydration. He also noted that the permeability of the cement slurry continuously changes over time. In 2006, Erik B. Nelson 
+et al. pointed out that micro-annuli formed between the casing and cement slurry, due to a decrease in pressure within the casing and a 
+drop in wellbore temperature after cementing, serve as another pathway for gas migration in the cement sheath. An in-depth study of 
+the microscopic pore structure characteristics of cement slurry and its dynamic evolution law is the key scientific basis for revealing the 
+gas migration.
+Current pore structure analysis techniques mainly rely on manual image observation using technologies such as Scanning Electron 
+Microscopy [7–10] to intuitively describe structural parameters such as the geometric morphology of pores. However, traditional 
+methods relying on manual observation suffer from inherent limitations such as high subjectivity, low efficiency, and difficulty in 
+extracting reproducible quantitative parameters. This has become a significant bottleneck in translating microscopic mechanism 
+understanding into engineering practice standards. With the swift advancements in deep learning and computer vision, deep 
+learning-based image segmentation methods have gradually emerged, overcoming the limitations of manual image observation in 
+accurate quantitative analysis and demonstrating potential far beyond that of manual observation. FCN [11] is considered the pio­
+neering work in semantic segmentation networks, applying convolutional neural networks to pixel-level semantic segmentation in an 
+end-to-end manner to extract and classify pixel-level features. U-Net [12], with its autoencoder structure in a symmetric shape, utilizes 
+skip connections to fuse features of different resolutions obtained from the encoder and decoder, and its U-shaped architecture remains 
+influential to this day [13–17]. He et al. [18]. introduced the concept of residual structures and proposed ResNet, which fuses input 
+feature maps with output feature maps to increase network depth while avoiding issues such as gradient explosion or vanishing. In 
+2017, Badrinarayanan et al. [19]. proposed the SegNet model by introducing an autoencoder structure based on FCN. Xception [20]
+improved the efficiency and performance of the model by separating spatial and depthwise convolutions. Deeplabv1 [21] introduced 
+atrous convolution to broaden the receptive field for capturing multi-scale contextual information and employed conditional random 
+fields for edge refinement. DeepLabv3 [22] enhanced multi-scale feature capture by introducing improved ASPP (atrous spatial 
+pyramid pooling) and multiple dilation convolutions. DeepLabv3 + [23] further improved boundary details and overall accuracy in 
+semantic segmentation by introducing an autoencoder structure on the basis of DeepLabv3. PSPNet [24] utilized a pyramid pooling to 
+capture contextual information from different regions. The HAAM module introduced in AAU-Net [25] aggregates multi-scale features 
+through hierarchical attention mechanisms, combining channel self-attention and spatial self-attention to highlight critical regions and 
+improve the capture of complex structures and details.
+Fig. 1. Schematic of Wellbore structure.
+X. Yang et al.                                                                                                                                                                                                           
+Case Studies in Construction Materials 24 (2026) e05903 
+2 
+
+
+===== PAGE 3 =====
+In recent years, research has gradually shifted toward semi-supervised learning to alleviate the reliance on large-scale annotated 
+data. Traditional semi-supervised learning methods can be broadly categorized into consistency regularization–based and pseudo- 
+label–based approaches. The former enhance model generalization by enforcing prediction consistency under different perturbations 
+or network structures. For example, the Π-model [26] introduces perturbations via data augmentation and random dropout, gener­
+ating two prediction vectors and minimizing their mean squared error; Mean Teacher [27] constrains the consistency between student 
+and teacher model predictions; LeFeD [28] further strengthens consistency learning by exploiting feature discrepancies between dual 
+decoders. In contrast, pseudo-label–based methods rely on model-generated pseudo labels for supervision. PICK [29] mitigates the 
+adverse effects of noisy pseudo labels by combining prediction and masked modeling, while PEFAT [30] proposes an alternative 
+semi-supervised strategy from the perspective of pseudo-loss modeling rather than probability thresholding. Building upon these 
+foundations, more advanced semi-supervised paradigms have been explored. FixMatch [31] integrates strong data augmentation with 
+pseudo-label thresholding and adopts an adaptive weighting strategy to simplify the training pipeline and improve semi-supervised 
+performance. VerSemi [32] achieves unified segmentation across multiple tasks and datasets by expanding the label space, and 
+TeViA [33] introduces text–vision alignment to enhance semantic consistency.
+Current research shows that deep learning demonstrates good performance in image microstructure recognition. However, in the 
+specific engineering application scenario of identifying cement microstructure during well cement hydration, achieving precise 
+quantitative characterization faces several unique challenges. These challenges directly hinder the translation of this technology from 
+theoretical research to practical engineering guidance. Specifically:
+In well cement, micropore features exhibit highly irregular morphology and blurred edge information. This is not merely an image 
+processing challenge but directly affects the reliability of calculating subsequent key engineering parameters, such as porosity and 
+permeability. During the model's feature extraction process, these fine edge details are prone to being lost during hierarchical 
+downsampling. Moreover, model outputs often produce segmentation inaccuracies near object edges, tending to smooth these regions, 
+thereby deviating from the true, irregular geometry of the micropores. Such deviations can significantly reduce the accuracy of 
+structural parameter estimation, consequently impacting the engineering assessment of cement's sealing performance.
+Constructing high-quality models requires a large-scale dataset of ESEM scanning images, which is particularly difficult in the field 
+of well cement. Image sampling during cement hydration is costly, and sampling accuracy relies on expert experience, making large- 
+scale implementation challenging. In addition, the annotation process is both extremely labor-intensive and highly dependent on 
+domain expertise, making it difficult to build a large-scale, high-precision labeled dataset. The scarcity of labeled data severely limits 
+the effectiveness of purely supervised learning methods, while the demand for large-scale annotation itself may introduce subjective 
+inconsistencies, affecting data quality. Therefore, the challenges of data acquisition and annotation represent the primary bottleneck 
+hindering the scalable application of deep learning in this field.
+To overcome these challenges, this study introduces CemSNet, a semi-supervised segmentation framework that extends Deep­
+Labv3 + with a HAAM, explicitly designed for complex cement micro-pore structures. Unlike existing architectures such as the 
+standard DeepLab series, which primarily rely on fixed-scale feature aggregation or single-form attention, CemSNet emphasizes hi­
+erarchical multi-scale feature interaction and adaptive attention weighting across both channel and spatial dimensions. The HAAM 
+module enables the network to selectively emphasize fine-grained and irregular micro-pore features while suppressing redundant 
+background responses, thereby effectively alleviating small-target feature loss and improving edge detail fidelity in complex micro­
+structure images. Compared with commonly used attention mechanisms such as SE or CBAM, HAAM provides a more flexible and 
+structure-aware feature modulation by jointly modeling cross-scale dependencies, which is particularly suited to the blurred 
+boundaries and heterogeneous distributions of cement micro-pores. Furthermore, to address data scarcity, CemSNet incorporates a 
+semi-supervised learning framework that leverages strong–weak consistency to fully exploit unlabeled data, enhancing robustness and 
+segmentation accuracy under limited annotation conditions. This integrated design improves both the effectiveness and practical 
+applicability of cement microstructure analysis, offering deeper insights into micro-pore morphology evolution.
+2. Cement microstructure scanning experiments based on environmental scanning electron microscopy
+2.1. Experimental materials and proportions
+To simulate the performance of cement under ambient temperature and pressure conditions at different hydration degrees, this 
+study employs a sand-added cement system, whose composition is shown in Table 1:
+Table 1 
+Cement Slurry Formulation.
+Component
+Mass Percentage (%)
+JiaHua G-Class Oil Well
+100.0
+200-mesh silica sand
+40.0
+1250-mesh silica sand
+30.0
+suspension stabiliser
+2.5
+dispersant
+5.0
+retarder
+3.5
+fluid loss additive
+6.0
+defoamer
+0.5
+X. Yang et al.                                                                                                                                                                                                           
+Case Studies in Construction Materials 24 (2026) e05903 
+3 
+
+
+===== PAGE 4 =====
+The sand-added cement system consists of JiaHua G-Class oil well cement, 40 % 200-mesh silica sand, 30 % 1250-mesh silica sand, 
+2.5 % suspension stabilizer, 5 % dispersant, 3.5 % retarder, 6 % fluid loss additive, 0.5 % defoamer, and water adjusted to achieve 
+water-cement ratios of 0.4, 0.5, and 0.6, respectively. The resulting densities for the cement slurries are approximately 2.1 g/cm³ , 
+2.0 g/cm³ , and 1.9 g/cm³ .
+2.2. Simulation experimental setup and sample collection
+To investigate the hydration process of well cement with varying water-cement ratios, an experiment was designed to measure the 
+degree of hydration for water-cement ratios of 0.4, 0.5, and 0.6 over time. A sand-cement system was subjected to hydration, and the 
+degree of hydration was monitored at specific time intervals for each water-cement ratio to evaluate the influence of the water-cement 
+ratio on the hydration process.
+The experimental sampling points are set as shown in Table 2:
+At each scheduled hydration time, samples were randomly taken from the same slurry batch to ensure representativeness. Small 
+amounts of slurry were collected from various points within the mixture and adhered to the conductive adhesive in preparation for 
+analysis using ESEM.
+Following sampling, the specimens were immediately placed in a low-temperature drying oven, with the temperature carefully 
+kept below 40◦C to avoid rapid moisture loss and maintain the microstructure of the cement. Once dried, the samples underwent 
+surface preparation. First, ultra-fine sandpaper was used to lightly polish the sample surfaces, removing any impurities and achieving a 
+smooth finish. The polished samples were then thoroughly cleaned with high-purity ethanol to eliminate surface contaminants, 
+enhancing image clarity for ESEM analysis. After these preparations, the samples were stored in a vacuum desiccator to prevent 
+moisture absorption or other structural alterations before ESEM observation.
+2.3. Cement microstructure ESEM experiment
+For this experiment, the QUANTA 200 ESEM was employed to analyze the microstructure of cement samples. The experimental 
+procedure is shown in Fig. 2, The analysis was conducted in low vacuum mode with a working distance (WD) of 14.3 mm and a 
+chamber pressure of 130 Pa, allowing for the examination of hydration product distribution and pore structure characteristics in a 
+humid environment. An accelerating voltage (HV) of 20.00 kV and a magnification of 2000x were utilized, with the LFD selected for 
+image capture. A scale of 50 µm was applied to the images, serving as a crucial reference for precise measurements of the micro­
+structural features in the cement samples.
+These settings enabled the ESEM to effectively prevent microstructural damage that could occur from drying under vacuum 
+conditions, thereby allowing clear observation of pore distribution in the cement. By utilizing high-resolution microscopic images and 
+the calibrated 50 µm scale, a detailed analysis of the cement microstructure evolution and the formation characteristics of hydration 
+products could be performed.
+2.4. Cement microstructure scanning results
+The ESEM images during hydration, as shown in Fig. 3, reveal microstructural changes over time in cement samples with varying 
+water-cement ratios. At early hydration stages, samples with higher W/C ratios, such as 0.6, display larger and more connected pores 
+due to the higher water content. Over time, hydration products gradually fill the pores, resulting in a denser structure. Samples with 
+lower W/C ratios, like 0.4, develop a more compact microstructure faster, as less excess water accelerates the formation of hydration 
+products.
+3. Semi-supervised image segmentation method for micro-pore structures
+To overcome the challenges posed by limited ESEM image samples and the difficulty in accurately identifying blurred pore 
+boundaries, a semi-supervised image segmentation technique incorporating a hybrid adaptive attention module is introduced. This 
+method establishes a high-precision segmentation approach for cement microstructure images.
+Building a high-precision semi-supervised image segmentation model for cement micro-pore structures presents several challenges. 
+The first major issue is the limited availability of sample data. The process of annotating micro-pore structures in cement is not only 
+time-intensive but also heavily reliant on the expertise of annotators, making it extremely difficult to generate large-scale, high- 
+precision labeled datasets. Additionally, the micro-pores in cement display irregular feature distributions and have blurred edges, 
+which complicates the accurate capture of edge details. Furthermore, segmentation errors frequently occur along the edges of micro- 
+pore structures, making precise identification challenging. The segmentation outputs often tend to be overly smooth, diverging from 
+Table 2 
+Parameter Settings.
+Time (d)
+Water-Cement Ratio (w/c)
+0, 1, 3, 5, 7
+0.4, 0.5, 0.6
+X. Yang et al.                                                                                                                                                                                                           
+Case Studies in Construction Materials 24 (2026) e05903 
+4 
+
+
+===== PAGE 5 =====
+the actual micro-pore conditions, where even minor deviations at the edges can significantly affect the accuracy of structural 
+parameter estimations.
+To resolve the aforementioned challenges, this paper introduces CemSNet, a network built upon the foundational DeepLabv3 +
+[23] segmentation model and enhanced by incorporating the HAAM module [25]. By integrating multi-scale convolutions with 
+channel and spatial self-attention mechanisms, CemSNet addresses issues related to small target information loss and inaccurate edge 
+detail recognition in complex microstructure images. The HAAM module enhances the network adaptability, allowing it to selectively 
+emphasize critical features across multiple scales, which strengthens its ability to identify the fine and irregular features of cement 
+micro-pores, resulting in notable improvements in segmentation accuracy and robustness. To overcome the limitations of a small 
+sample size, a semi-supervised learning strategy was adopted, inspired by FixMatch [31] and based on strong-weak consistency. This 
+method applies both strong and weak augmentations to unlabeled data, enforcing consistency between their predicted outputs. The 
+consistency loss, paired with high-confidence pseudo-label screening, maximizes the utility of unlabeled data, enhancing model ac­
+curacy and robustness in low-sample scenarios.
+3.1. Overall architecture
+The network model framework presented in this paper employs the FixMatch semi-supervised mechanism developed by Google to 
+improve model performance in image segmentation through the combined use of strong and weak augmentations. This dual 
+augmentation approach enables the model to maximize the potential of unlabeled data by leveraging the complementary strengths of 
+both augmentation types. Fig. 4 indicates that the training process comprises two main stages: supervised training and unsupervised 
+training. In the supervised stage, the initial model is trained using labeled data in a conventional supervised manner. For unlabeled 
+data, the model generates predictions on weakly augmented images to create pseudo-labels, but only retains these labels when the 
+predictions meet a high-certainty threshold. Following this, the model applies a strong augmentation to the same unlabeled image and 
+compares the resulting predictions with the pseudo-labels from the weak augmentation stage to calculate a loss, facilitating the model 
+update using unlabeled data. Two primary enhancements were made to the FixMatch framework. First, the CutMix data augmentation 
+strategy [34] was integrated, which combines regions from the "strongly augmented" form of unlabeled data with a "mixed augmented" 
+variant. This addition enhances data diversity and model robustness. Second, the pseudo-label generation and confidence filtering 
+Fig. 2. Configuration of the ESEM test device.
+X. Yang et al.                                                                                                                                                                                                           
+Case Studies in Construction Materials 24 (2026) e05903 
+5 
+
+
+===== PAGE 6 =====
+Fig. 3. Microstructural Evolution at Different Water-Cement Ratios.
+Fig. 4. The overall structure of CemSNet.
+X. Yang et al.                                                                                                                                                                                                           
+Case Studies in Construction Materials 24 (2026) e05903 
+6 
+
+
+===== PAGE 7 =====
+processes were optimized by merging pseudo-labels with confidence scores generated during the CutMix operation, using only 
+high-confidence pseudo-labels for training. These modifications have increased the efficiency of utilizing unlabeled data and improved 
+the accuracy and dependability of the pseudo-labels, ultimately strengthening model performance.
+3.2. Image segmentation network with integrated hybrid adaptive attention module
+CemSNet is designed with an autoencoder-based architecture, which consists of two primary components: an encoder and a 
+decoder, as shown in Fig. 5. The encoder is designed to extract deep semantic information from input images, while the decoder 
+integrates these multi-scale features from the encoder with shallow, detailed features. To enhance the model ability to recognize 
+critical regions and fine details, the HAAM module is incorporated, utilizing channel and spatial self-attention mechanisms. This 
+module adaptively emphasizes essential information within the feature maps, thereby improving the model capability to accurately 
+capture key regions and intricate structural characteristics in the images.
+The encoder section in CemSNet utilizes the MobileNetv2 [35] lightweight network as its backbone, significantly reducing 
+parameter count and enhancing training efficiency. Additionally, the ASPP module is integrated to perform atrous convolutions with 
+varying dilation rates, allowing the model to capture multi-scale contextual information while combining local details with global 
+features. This design expands the receptive field, mitigates information loss due to down-sampling, and strengthens the model ability 
+to detect objects of different scales accurately.
+In the decoder section, CemSNet employs a skip connection approach to retain and enhance detail and edge information. Initially, 
+feature information from before and after HAAM module processing is concatenated with shallow features to improve the recognition 
+of intricate details. High-level features are first processed through the ASPP module to capture information across multiple receptive 
+fields, and are then refined by the HAAM module to emphasize critical features. After aligning scales through upsampling, these 
+enriched high-level features are merged with shallow features. Finally, upsampling and convolution operations are applied to restore 
+the features to their original dimensions, producing high-resolution segmentation results.
+3.3. Hybrid adaptive attention module
+The HAAM module is shown in Fig. 6. the input feature map is passed through three parallel convolutional layers to obtain features 
+with diverse receptive fields, allowing the model to capture details at different spatial scales. These three layers consist of a standard 
+3× 3 convolution, a 5× 5 convolution, and a 3× 3 atrous convolution with a dilation rate of 3. After parallel convolutional processing, 
+the feature information can be handled as follows: 
+a) Using the weight matrix W3×3 of the 3× 3 standard convolutional kernel to generate the feature map F3×3: 
+F3×3 = W3×3 • Finput
+(1) 
+b) Employing the weight matrix W5×5 of the 5× 5 standard convolutional kernel to generate the feature map F5×5: 
+Fig. 5. Architecture of the CemSNet model.
+X. Yang et al.                                                                                                                                                                                                           
+Case Studies in Construction Materials 24 (2026) e05903 
+7 
+
+
+===== PAGE 8 =====
+F5×5 = W5×5 • Finput
+(2) 
+c) Utilizing the weight matrix Wdilated
+3×3 of the dilated 3× 3 convolutional kernel to generate the feature map Fdilated:
+Fdilated = Wdilated
+3×3 • Finput
+(3) 
+Where Finput ∈Rc×h×w represents the input feature layer, with c being the number of channels, and h and w specify the spatial di­
+mensions. Following the parallel convolution operations, the resulting feature layers are F3×3 ∈Rcʹ×h×w, F5×5 ∈Rcʹ×h×w and 
+Fdilated ∈Rcʹ×h×w. These processed features are then directed into specialized branches for further refinement. The feature maps F5×5and 
+Fdilated undergo channel-wise self-attention, optimizing each channel based on its importance. The outputs from this stage are then 
+merged with F3×3 passed through the spatial self-attention module, which emphasizes spatial relationships within the features. This 
+approach enhances both the channel and spatial precision, aiding in the detailed segmentation of complex structural images. 
+1. Channel Self-Attention Block
+The introduction of the channel self-attention module, as shown in Fig. 7, enables dynamic weight allocation across the channel 
+dimension. This facilitates the network's ability to isolate fine local details within cement micrographs across different receptive fields. 
+Initially, the feature maps F5×5and Fdilated, which capture different spatial contexts, are combined through pixel-wise addition, allowing 
+for the compression and unification of feature information. This fused feature map then undergoes global average pooling to form 
+FGAP ∈R2cʹ×h×w, which consolidates global context. Afterward, FGAPis passed through a fully connected layer, batch normalization, and 
+a ReLU activation, generating the intermediate feature Ff
+GAP. This intermediate output is processed through a second fully connected 
+layer, followed by a sigmoid activation, to produce the final channel attention weight map α, described by the following expression: 
+α = σs
+(
+Wfc • Ff
+GAP
+)
+(4) 
+Fig. 6. Architecture of HAAM module.
+Fig. 7. Architecture of the CSAB module.
+X. Yang et al.                                                                                                                                                                                                           
+Case Studies in Construction Materials 24 (2026) e05903 
+8 
+
+
+===== PAGE 9 =====
+In this context, σs denotes the sigmoid activation function, and Wfc represents the weight matrix of the fully connected layer. Each 
+element within the channel attention map α quantifies the relative significance of the corresponding feature channel in capturing 
+micro-image details. To refine feature selection, a complementary channel attention map, aʹ = 1 −
+a, is introduced. This comple­
+mentary map is applied to recalibrate F5×5and Fdilated, separately, resulting in adjusted feature maps that better emphasize crucial 
+microstructural details. 
+FC
+5×5 = a ⊗F5×5
+(5) 
+FC
+dilated = aʹ ⊗Fdilated
+(6) 
+Where ⊗indicates element-wise multiplication. Once the feature maps FC
+5×5 and FC
+dilatedare recalibrated, they are merged and fed into 
+subsequent network modules. This fusion step improves the adaptive capacity of the model to select relevant features in the micro- 
+images. 
+2. Spatial Self-Attention Block
+To highlight the spatial distribution characteristics within images and enhance the network's robustness in feature representation, 
+as shown in Fig. 8, the Spatial Self-Attention Block processes the feature maps generated by the 3 × 3 convolutional layer concurrently 
+with the output from the Channel Self-Attention Block. Initially, the feature map from the 3 × 3 convolution layer undergoes a 3 × 3 
+convolution to gather spatial information of the target areas, resulting in a feature map Fs. Next, the recalibrated feature maps FC
+5×5 and 
+FC
+dilatedfrom the Channel Self-Attention Block are combined and passed through a 1× 1 convolution, generating a refined spatial feature 
+map FC
+S. This process is mathematically represented as follows: 
+FC
+S = W1×1 •
+(
+FC
+5×5 ⊕FC
+dilated
+)
+(7) 
+Subsequently, the feature maps FC
+S and Fs are activated using the ReLU function, followed by processing through an additional 1× 1 
+convolution layer to produce the final spatial attention map β. This operation can be mathematically expressed as follows: 
+β = σ
+(
+W1×1 • στ
+(
+FC
+S ⊕Fs
+) )
+(8) 
+Where σ denotes the sigmoid activation function, and στ represents the ReLU activation function. Each element within β reflects the 
+relative significance of features at specific spatial locations, enabling the network to emphasize essential features within target regions 
+across the spatial dimension. To further refine this process, a complementary spatial attention map βʹ = 1 −β is applied, recalibrating 
+FC
+S and Fs individually to adaptively focus on varying feature locations. Following these adjustments, the HAAM module produces its 
+final output feature map, Ffinal. 
+Ffinal = W1×1 •
+[(
+β ⊗FC
+S
+)
+⊕(βʹ ⊗Fs)
+]
+(9) 
+4. Quantitative microstructural characterization experiment of well cement
+4.1. Dataset preparation
+This study utilizes a dataset derived from original images of cement microstructure samples, acquired from previous scanning 
+experiments using ESEM. A total of 72 high-resolution images (1024 ×1024 pixels) were collected, and to increase dataset size, each 
+image was initially segmented into four equal sections, effectively expanding the sample count by four times. Furthermore, multi-level 
+image augmentation techniques were applied, resulting in a dataset of 1440 images. This expanded dataset captures the micro-pore 
+Fig. 8. Architecture of the SSAB module.
+X. Yang et al.                                                                                                                                                                                                           
+Case Studies in Construction Materials 24 (2026) e05903 
+9 
+
+
+===== PAGE 10 =====
+characteristics of cement, illustrating hydration products, pore distribution, and the evolution of pore structures. To make the dataset 
+suitable for image segmentation, the images underwent systematic preprocessing, enhancement, and annotation, with a focus on 
+accurately capturing the features of cement micro-pore structures. 
+1. Data Preprocessing
+To eliminate inter-sample variability arising from imaging conditions such as brightness, contrast, and noise during ESEM scan­
+ning, and to achieve a standardized dataset, a series of preprocessing adjustments were applied to all images. These steps aimed to 
+create consistency in image quality and features, as outlined below. The processing workflow is illustrated in Fig. 9: 
+a) Image Resizing: All original images were resized to a uniform dimension of 1024 × 1024 pixels, establishing a consistent input size 
+across the dataset.
+b) Image Cropping: Each resized 1024 × 1024 image was divided into four 512 × 512-pixel sub-images. This approach focused on 
+capturing local details within each image, enhancing the dataset's variety and increasing the number of samples.
+c) Grayscale Normalization and Brightness Equalization: Images were transformed into the YUV color space, and histogram equal­
+ization was performed on the Y channel (luminance) to standardize brightness and contrast levels. This adjustment improved the 
+visibility of micro-pore features, enhancing the model’s ability to accurately identify boundaries of between cement particles, 
+pores, and hydration products.
+2. Image Augmentation and Dataset Expansion
+To enhance the model's robustness and extend its generalization capabilities under challenging imaging conditions, this study 
+implemented three data augmentation strategies: simple geometric transformations, complex composite transformations, and CutMix 
+hybrid augmentation. These strategies were designed to increase the diversity of sample orientations, morphological intricacy, and 
+structural interaction features, thus creating a varied set of training samples. Fig. 10 shows a typical set of image enhancement 
+examples.
+The application of these three augmentation strategies greatly increased the diversity and structural complexity within the dataset. 
+This enhanced variety supports the model's ability to recognize intricate micro-pore structures in cement during training, helping to 
+prevent overfitting while strengthening the robustness and generalization capabilities of the model across various scenarios. 
+3. Data Annotation and Class Division
+Fig. 9. The schematic diagram of grayscale normalization and brightness equalization of ESEM scanning images.
+X. Yang et al.                                                                                                                                                                                                           
+Case Studies in Construction Materials 24 (2026) e05903 
+10 
+
+
+===== PAGE 11 =====
+To effectively capture the distinct micro-pore characteristics of cement samples, this study employed a hybrid annotation approach, 
+integrating manual and automated methods. Labelme software was used for detailed manual annotation of complex morphologies, 
+generating comprehensive annotation files to ensure the accuracy of regions with blurred boundaries or complex structures. For 
+regular morphologies with clear boundaries, an adaptive threshold segmentation method was applied for automated annotation. This 
+method applied a grayscale threshold to differentiate target areas from the background, utilizing a custom-developed tool for 
+experimental adjustments to fine-tune segmentation parameters and visually preview results. Fig. 11 shows the expansion cases and 
+corresponding mask pictures for a set of samples
+4.2. Experimental environment
+The experimental setup involved an Intel® Core™ i7–13700KF CPU, complemented by an NVIDIA RTX 4080 GPU and 32 GB of 
+RAM, operating on Windows 10. PyTorch 2.0.1 +cu118 served as the primary deep learning framework, supported by PyTorch 2.0.1 
+and torchvision 0.15.2, with Python 3.10 as the programming language.
+4.3. Training settings
+The model was trained for a total of 1000 epochs using a two-stage freeze–unfreeze training strategy. During the first 200 epochs, 
+the backbone network parameters were frozen and the batch size was set to 16. Subsequently, all network parameters were unfrozen 
+for further training, with the batch size reduced to 8. SGD was adopted as the optimizer, with the momentum parameter set to 0.9. The 
+initial learning rate was set to 7 × 10−3, and the minimum learning rate was set to 1× 10−4. A cosine annealing learning rate schedule 
+was employed for learning rate decay. In addition, a weight decay coefficient of 1 × 10−4 was introduced to alleviate overfitting.
+In the semi-supervised learning process, pseudo-labels for unlabeled samples were first generated based on model predictions under 
+weak augmentation. To ensure the quality of pseudo-labels, only pixels with prediction confidence higher than a threshold of 0.95 
+were retained for training. This relatively high confidence threshold effectively suppresses the introduction of unreliable pseudo-labels 
+during the early stages of training, thereby reducing the negative impact of noisy supervision signals on model optimization. As 
+training progresses, model predictions become increasingly stable, leading to a natural increase in the number of unlabeled samples 
+satisfying this threshold and enabling the progressive utilization of unlabeled data.
+The overall training objective consists of a supervised loss Lsup and an unsupervised consistency loss L unsup, and is defined as: 
+L = L sup + λ(t)L unsup
+(10) 
+where the weight of the unsupervised loss λ(t) follows a ramp-up strategy, gradually increasing from 0 to 1.0 during the early training 
+stage. This design ensures training stability while progressively strengthening the contribution of unlabeled data to the optimization 
+process.
+Fig. 10. The schematic diagram of image enhancement.
+X. Yang et al.                                                                                                                                                                                                           
+Case Studies in Construction Materials 24 (2026) e05903 
+11 
+
+
+===== PAGE 12 =====
+Fig. 11. The data annotation process of images after image enhancement.
+Fig. 12. Comparison of Prediction Results from Supervised Training.
+X. Yang et al.                                                                                                                                                                                                           
+Case Studies in Construction Materials 24 (2026) e05903 
+12 
+
+
+===== PAGE 13 =====
+5. Experimental results and analysis
+To evaluate the effectiveness of the proposed cement pore image segmentation method, a series of quantitative tests were con­
+ducted. Comparative experiments were carried out using supervised and semi-supervised learning approaches, where the proposed 
+model was compared with established deep learning image segmentation models, including U-Net [12], DeepLabv3 + [22], nnU-net 
+[36], Swin-Unet [17] and U-Mamba [37], to highlight its advantages. The experiments utilized MIoU, mean Dice, and PA as the key 
+evaluation metrics to provide a comprehensive assessment of each model's performance in the semantic segmentation task.
+5.1. Supervised segmentation experimental results
+In the supervised segmentation experiment, where only labeled data was used for training, a total of 1440 images were selected as 
+the training set. Fig. 12 illustrates a visual comparison of the segmentation results between the proposed CemSNet and other models on 
+the cement micro-pore structure segmentation dataset.
+The comparative segmentation analysis shows that DeepLabV3 + produces smooth and clean segmentation boundaries, but it is 
+limited in capturing small targets and handling rough boundaries. The U-Net model, benefiting from the use of skip connections, 
+performs better in preserving fine details and capturing complex boundaries; however, it still suffers from excessive noise introduction 
+and over-refinement of certain boundaries. More recent models, such as nnU-Net, Swin-Unet, and U-Mamba, exhibit issues with overly 
+scattered target regions and incomplete local structures. In contrast, CemSNet achieves clearer segmentation boundaries and effec­
+tively balances boundary smoothness with detailed feature preservation.
+To validate the results of the comparative experiments, all models were trained in the same environment using identical optimi­
+zation strategies. The evaluation outcomes on the dataset are shown in Fig. 13. The proposed model outperformed the others in all 
+evaluation metrics, achieving MIoU, mean Dice, and PA scores of 85.61 %, 91.95 %, and 97.32 %, respectively. In comparison to 
+traditional models, the proposed model demonstrated significant improvements in segmentation accuracy. These results confirm that 
+the CemSNet model is highly effective in delivering more precise segmentation of cement images, underscoring its superiority and 
+effectiveness.
+5.2. Semi-SUpervised Segmentation Experimental Results
+In the semi-supervised comparative experiment, we employed a 4:1 ratio for labeled and unlabeled data, selecting 288 images as 
+labeled data and using the remaining 1152 images as unlabeled data. The same set of image segmentation models used in the su­
+pervised comparative experiment were also selected for this analysis. Fig. 14 visually compares the semi-supervised segmentation 
+results of the proposed CemSNet and other models on the cement micro-pore structures segmentation dataset.
+The comparative analysis of semi-supervised segmentation models indicates that DeepLabv3 + is mainly capable of capturing 
+global structural features, but exhibits rough boundaries and severe loss of fine details. A similar limitation is observed in U-Mamba, 
+although it demonstrates more accurate global feature extraction. The U-Net series, after applying semi-supervised learning, shows 
+improvements in handling complex boundaries and maintains relatively stable overall accuracy; however, fine-grained noise and over- 
+refinement still occur in certain regions. In contrast, CemSNet exhibits a significant enhancement in identifying key regions and fine- 
+grained features, achieving clearer and smoother boundaries while attaining a better balance in detail preservation.
+In the semi-supervised comparative experiment, the evaluation outcomes on the dataset are shown in Fig. 15. the proposed model 
+Fig. 13. Evaluation Results Comparison from Supervised Training.
+X. Yang et al.                                                                                                                                                                                                           
+Case Studies in Construction Materials 24 (2026) e05903 
+13 
+
+
+===== PAGE 14 =====
+outperformed others in MIoU, mean Dice, and PA evaluation metrics, achieving 81.47 %, 89.28 %, and 96.24 %, respectively. When 
+compared to classic models, the proposed CemSNet showed significant improvements in segmentation accuracy. These results 
+demonstrate that the CemSNet model, when applied within a semi-supervised learning framework, better utilizes unlabeled images 
+and effectively captures edge features, offering superior performance over traditional models.
+5.3. Comparative analysis of supervised and semi-supervised segmentation experiments
+To thoroughly evaluate the impact of semi-supervised learning on segmentation performance with limited labeled data, three 
+experimental setups were designed based on the CemSNet model: 
+Fig. 14. Comparison of Prediction Results from semi-Supervised Training.
+Fig. 15. Evaluation Results Comparison from Semi-Supervised Training.
+X. Yang et al.                                                                                                                                                                                                           
+Case Studies in Construction Materials 24 (2026) e05903 
+14 
+
+
+===== PAGE 15 =====
+a) Training with 288 labeled images only (supervised).
+b) Training with a combination of 288 labeled images and 1152 unlabeled images in a 1:4 ratio (semi-supervised).
+c) Training with 1440 labeled images (supervised).
+The evaluation outcomes are shown in Fig. 16. The results reveal that the semi-supervised model demonstrated substantial ad­
+vantages, greatly enhancing segmentation performance. In setup a, where only 288 labeled images were used, the model exhibited 
+high loss values, with final MIoU and mean Dice scores of 77.39 % and 86.49 %, respectively. These results were suboptimal and 
+insufficient for the requirements of cement microstructure analysis. In setup b, the semi-supervised approach made use of unlabeled 
+images to complement the limited labeled data. This led to a steady decrease in loss during training, eventually reaching approximately 
+0.13, close to 0.10 for setup c, and significantly lower than 0.18 for setup a. The semi-supervised model in setup b achieved an MIoU of 
+81.47 % and a mean Dice of 89.28 %, showing improvements of 5.27 % and 3.23 %, respectively, over setup a. Compared to setup c, 
+which achieved an MIoU of 85.61 % and mean Dice of 91.95 %, the model in setup b performed at 95.16 % and 97.10 % of the 
+performance in terms of MIoU and mean Dice. These results demonstrate that the semi-supervised learning framework effectively 
+utilizes unlabeled data to generate high-quality pseudo-labels. This enables the model to maintain strong segmentation performance 
+even with a limited amount of labeled data, significantly outperforming the purely supervised model reliant on a small labeled dataset. 
+This advantage makes the semi-supervised approach particularly suitable for practical scenarios where data labeling is challenging, 
+allowing for segmentation results similar to those achieved with large-scale labeled data while significantly reducing labeling costs.
+5.4. Transient evolution of cement microstructure
+Based on the segmented images of the cement microstructure, the porosity was quantitatively calculated by analyzing the pro­
+portion of pore regions relative to the total area of the sample. The segmented results provided a clear distinction between the pore 
+spaces and the solid matrix. The total area of the pore regions was determined by summing the pixel count corresponding to the 
+segmented pores, while the total sample area was calculated from the overall pixel count of the image. 
+1. Cement porosity evolution
+Fig. 17 shows the porosity evolution over time for different water-cement ratios. Initially, porosity increases with the water-cement 
+ratio, starting at 50 %, 56 %, and 60 %, respectively. Over time, porosity decreases significantly, with a rapid reduction during the 
+early hydration period (0–3 days) and a slower rate of decline thereafter. By 7 days, porosity drops to 11.75 %, 17.45 %, and 20.91 % 
+for water-cement ratios of 0.4, 0.5, and 0.6, respectively. The higher reduction rate for lower water-cement ratios, particularly in the 
+early stages, reflects the formation of a denser microstructure due to reduced water content. These results emphasize the influence of 
+water-cement ratio on the rate and extent of porosity reduction during hydration, with lower ratios achieving a more compact 
+microstructure. 
+2. Cement slurry permeability prediction
+The permeability K can be derived using the porosity ϕ and particle characteristics, both of which are obtained from the image 
+segmentation results. According to the Blake-Kozeny equation [38,39], the relationship between the fluid velocity and the pressure 
+Fig. 16. MioU and Mean Dice Over Epochs.
+X. Yang et al.                                                                                                                                                                                                           
+Case Studies in Construction Materials 24 (2026) e05903 
+15 
+
+
+===== PAGE 16 =====
+drop within the particles can be described as: 
+v = 1
+c
+Δp
+L
+d2
+p
+36u
+ϕ3
+(1 −ϕ)2
+(11) 
+Where v represents the fluid velocity, c is the Kozeny constant, typically set to 5; Δp denotes the pressure drop; L is the length of the 
+cement sheath; and dp is the equivalent particle diameter.
+According to Darcy's law, the relationship between fluid velocity and pressure drop is expressed as: 
+v = −K
+u
+Δp
+L
+(12) 
+By combining Eq. (10) and Eq. (11), a physical correlation model between cement porosity and permeability can be obtained. 
+K =
+d2
+p
+36c
+ϕ3
+(1 −ϕ)2
+(13) 
+This formula reveals a positive correlation between permeability and porosity, providing a theoretical basis for the quantitative 
+analysis of the pore structure and permeability performance of well cement.
+(3) Sensitivity Analysis
+In well cementing engineering, permeability is a key indicator for evaluating cement sheath sealing performance and gas migration 
+risk. According to the Blake–Kozeny relationship, permeability exhibits a strong nonlinear dependence on porosity, indicating that 
+small errors in pore structure identification may be significantly amplified in permeability prediction. Therefore, improving pore 
+structure recognition accuracy is critical for reliable engineering evaluation.
+To illustrate this effect, a sensitivity analysis was performed by introducing relative perturbations in porosity to represent 
+segmentation-induced errors, and the corresponding permeability variations were calculated using the proposed model. The results, 
+shown in Fig. 18, demonstrate that permeability is highly sensitive to porosity prediction accuracy: even minor deviations in porosity 
+estimation can lead to disproportionately large errors in permeability. This confirms that accurate pore segmentation is a prerequisite 
+for precise permeability prediction, highlighting the engineering necessity of employing deep learning–based methods to enhance pore 
+structure identification.
+Using the porosity data derived from microstructure calculations, permeability was predicted based on the proposed model. Fig. 19
+illustrates the evolution of permeability over time for different water-cement ratios.
+At the start of hydration (0 days), permeability values are relatively high, with 1125.83 mD, 2042.50 mD, and 3039.75 mD for 
+water-cement ratios of 0.4, 0.5, and 0.6, respectively. Permeability decreases sharply during the early hydration period (0–3 days) due 
+to rapid porosity reduction and loss of pore connectivity. By 1 day, permeability drops to 119.91 mD for 0.4, 257.85 mD for 0.5, and 
+366.78 mD for 0.6. This decline slows after 3 days, reaching 4.69 mD, 17.56 mD, and 32.89 mD for 0.4, 0.5, and 0.6, respectively, at 7 
+days.
+The results demonstrate that lower water-cement ratios lead to a faster reduction in permeability, forming a denser and less 
+permeable microstructure. For cementing operations, these findings suggest that selecting a lower water-cement ratio can significantly 
+improve sealing performance by reducing permeability. Furthermore, careful control of hydration time and water-cement ratio during 
+construction is critical to achieving the desired mechanical and sealing properties, ensuring long-term integrity of well cement.
+Fig. 17. Cement porosity development.
+X. Yang et al.                                                                                                                                                                                                           
+Case Studies in Construction Materials 24 (2026) e05903 
+16 
+
+
+===== PAGE 17 =====
+6. Conclusion
+This study presents a method for identifying the microstructure of deep well cement using semi-supervised segmentation. The main 
+objective of this article is to efficiently and accurately recognize cement microstructures. The proposed model offers notable advan­
+tages in supervised and semi-supervised learning scenarios. The main achievements of the present study can be summarized as follows: 
+1) A comprehensive image preprocessing pipeline was developed, incorporating steps such as image resizing, cropping, and grayscale 
+normalization to standardize and ensure consistency across the dataset. This preprocessing pipeline, along with image augmen­
+tation techniques, significantly enhanced the clarity of microstructural features. As a result, the model was able to accurately 
+identify the boundaries of cement particles, pores, and hydration products.
+2) In the supervised learning experiment, the proposed CemSNet model was compared with classic segmentation models, such as FCN, 
+U-Net, DeepLabv3, and DeepLabv3 + . The results revealed that the CemSNet model outperformed the others in segmenting 
+cement microstructures, achieving an MIoU of 85.61 %, a mean Dice of 91.95 %, and a PA of 97.32 %. By effectively capturing 
+Fig. 18. Sensitivity of Permeability to Porosity Estimation Error.
+Fig. 19. Cement permeability development.
+X. Yang et al.                                                                                                                                                                                                           
+Case Studies in Construction Materials 24 (2026) e05903 
+17 
+
+
+===== PAGE 18 =====
+multi-scale contextual information, the model successfully balanced smooth boundary delineation and detailed feature capture, 
+showcasing its superiority in handling complex microstructural image segmentation tasks.
+3) The semi-supervised learning experiment further highlighted the significant advantages of the semi-supervised framework pro­
+posed in this study, especially when labeled data is limited. By integrating unlabeled data and generating high-quality pseudo- 
+labels, the semi-supervised model achieved an MIoU of 81.46 %, a mean Dice of 89.28 %, and a PA of 96.24 %. These results 
+demonstrate that the semi-supervised learning approach reduces dependence on large amounts of labeled data while maintaining 
+high segmentation accuracy, making it highly promising for practical applications.
+4) The study demonstrates that both porosity and permeability decrease significantly over time during cement hydration, with rapid 
+reductions occurring in the early stages and slowing thereafter. Lower water-cement ratios result in faster declines, forming a 
+denser microstructure with improved sealing properties.
+It should be noted that the current study was conducted under laboratory conditions at ambient temperature and pressure, with 
+certain limitations due to experimental constraints. Under actual service conditions, the cementitious system as well as temperature 
+and pressure effects may lead to different microstructural characteristics. The method proposed in this work is intended to serve as a 
+general framework for automated quantitative microstructural analysis. Future work will focus on investigating the evolution of 
+cement paste under conditions closer to real working environments, in order to further enhance its general applicability.
+CRediT authorship contribution statement
+Zhenhao Li: Validation, Conceptualization. Xuerui Wang: Writing – review & editing, Validation. Zhiyuan Wang: Supervision, 
+Resources, Funding acquisition. Xinghao Yang: Writing – original draft, Methodology, Conceptualization. Hao Li: Validation, Data 
+curation. Yonghai Gao: Validation, Resources.
+Declaration of Competing Interest
+The authors declared that they have no conflicts of interest to this work. We declare that we do not have any commercial or 
+associative interest that represents a conflict of interest in connection with the work submitted
+Acknowledgment
+The authors acknowledge the support from the National Science and Technology Major Project （2025ZD1402206， 
+2025ZD1403201）, National Natural Science Foundation (52288101, U21B2069).
+Data availability
+Data will be made available on request.
+References
+[1] C. Wei, S. Jiyun, Y. Yunfei, L. Yong, G. Deli, Calculation of micro-annulus size in casing-cement sheath-formation system under continuous internal casing 
+pressure change, Pet. Explor. Dev. 42 (3) (2015) 414–421.
+[2] R. Gholami, B. Aadnoy, N. Fakhari, A thermo-poroelastic analytical approach to evaluate cement sheath integrity in deep vertical wells, J. Pet. Sci. Eng. 147 
+(2016) 536–546.
+[3] X. Wang, Z. Li, W. Li, X. Yang, B. Sun, X. Cheng, Z. Wang, Y. Gao, Study on gas migration through cement microstructure under multi-field effects during 
+offshore gas storage well construction, Constr. Build. Mater. 460 (2025) 139846.
+[4] T. He, T. Wang, D. Wang, D. Xie, J. Daemen, Failure mechanism of gas storage salt cavern cement sheath under the coupling effect of plasticity and fatigue 
+damage, Constr. Build. Mater. 354 (2022) 129179.
+[5] P. Cheung, R.M. Beirute, Gas flow in cements, J. Pet. Technol. 37 (06) (1985) 1041–1048.
+[6] P. Parcevaux, P. SauIt, Cement shrinkage and elasticity: a new approach for a good zonal isolation. SPE Annual Technical Conference and Exhibition, SPE, 1984. 
+SPE-13176-MS.
+[7] X. Feng, E.J. Garboczi, D.P. Bentz, P.E. Stutzman, T.O. Mason, Estimation of the degree of hydration of blended cement pastes by a scanning electron microscope 
+point-counting procedure, Cem. Concr. Res. 34 (10) (2004) 1787–1793.
+[8] P. Stutzman, Scanning electron microscopy imaging of hydraulic cement microstructure, Cem. Concr. Compos. 26 (8) (2004) 957–966.
+[9] W. Franus, R. Panek, M. Wdowin, SEM investigation of microstructures in hydration products of portland cement, 2nd international multidisciplinary 
+microscopy and microanalysis congress: proceedings of InterM, october 16-19, 2014, Springer, 2015, pp. 105–112. october 16-19, 2014.
+[10] Q. Chen, R. Yu, T. Gaoliang, S. Nimbalkar, Microstructure, strength and durability of nano-cemented soils under different seawater conditions: laboratory study, 
+Acta Geotech. 18 (3) (2023) 1607–1627.
+[11] J. Long, E. Shelhamer, T. Darrell, Fully convolutional networks for semantic segmentation, Proc. IEEE Conf. Comput. Vis. Pattern Recognit. (2015) 3431–3440.
+[12] O. Ronneberger, P. Fischer, T. Brox, U-net: Convolutional networks for biomedical image segmentation. International Conference on Medical image computing 
+and computer-assisted intervention, Springer, 2015, pp. 234–241.
+[13] M.Z. Alom, M. Hasan, C. Yakopcic, T.M. Taha, V.K. Asari, Recurrent residual convolutional neural network based on u-net (r2u-net) for medical image 
+segmentation, arXiv Prepr. arXiv 1802 (2018) 06955.
+[14] Z. Zhou, M.M. Rahman Siddiquee, N. Tajbakhsh, J. Liang, Unet++: A nested u-net architecture for medical image segmentation. International workshop on deep 
+learning in medical image analysis, Springer, 2018, pp. 3–11.
+[15] N. Ibtehaz, M.S. Rahman, MultiResUNet: Rethinking the U-Net architecture for multimodal biomedical image segmentation, Neural Netw. 121 (2020) 74–87.
+[16] J. Chen, Y. Lu, Q. Yu, X. Luo, E. Adeli, Y. Wang, L. Lu, A.L. Yuille, Y. Zhou, arXiv preprint, arXiv:2102.04306 (, Transunet Transform. Make Strong encoders 
+Med. Image Segm. (2021).
+X. Yang et al.                                                                                                                                                                                                           
+Case Studies in Construction Materials 24 (2026) e05903 
+18 
+
+
+===== PAGE 19 =====
+[17] H. Cao, Y. Wang, J. Chen, D. Jiang, X. Zhang, Q. Tian, M. Wang, Swin-unet: Unet-like pure transformer for medical image segmentation. European conference on 
+computer vision, Springer, 2022, pp. 205–218.
+[18] K. He, X. Zhang, S. Ren, J. Sun, Deep residual learning for image recognition, Proc. IEEE Conf. Comput. Vis. Pattern Recognit. (2016) 770–778.
+[19] V. Badrinarayanan, A. Kendall, R. Cipolla, Segnet: a deep convolutional encoder-decoder architecture for image segmentation, IEEE Trans. Pattern Anal. Mach. 
+Intell. 39 (12) (2017) 2481–2495.
+[20] F. Chollet, Xception: Deep learning with depthwise separable convolutions, Proc. IEEE Conf. Comput. Vis. Pattern Recognit. (2017) 1251–1258.
+[21] L.-C. Chen, G. Papandreou, I. Kokkinos, K. Murphy, A.L. Yuille, 2014, Semantic image segmentation with deep convolutional nets and fully connected crfs, arXiv 
+preprint arXiv:1412.7062.
+[22] L.-C. Chen, G. Papandreou, F. Schroff, H. Adam, 2017, Rethinking atrous convolution for semantic image segmentation, arXiv preprint arXiv:1706.05587.
+[23] L.-C. Chen, Y. Zhu, G. Papandreou, F. Schroff, H. Adam, Encoder-decoder with atrous separable convolution for semantic image segmentation, Proc. Eur. Conf. 
+Comput. Vis. (ECCV) (2018) 801–818.
+[24] H. Zhao, J. Shi, X. Qi, X. Wang, J. Jia, 2017, Pyramid scene parsing network, Proceedings of the IEEE conference on computer vision and pattern recognition, 
+(2017), pp. 2881-2890.
+[25] G. Chen, L. Li, Y. Dai, J. Zhang, M.H. Yap, AAU-net: an adaptive attention U-net for breast lesions segmentation in ultrasound images, IEEE Trans. Med. Imaging 
+42 (5) (2022) 1289–1300.
+[26] S. Laine, T. Aila, 2016, Temporal ensembling for semi-supervised learning, arXiv preprint arXiv:1610.02242 (2016).
+[27] A. Tarvainen, H. Valpola, Mean teachers are better role models: Weight-averaged consistency targets improve semi-supervised deep learning results, Adv. 
+Neural Inf. Process. Syst. 30 (2017).
+[28] Q. Zeng, Y. Xie, Z. Lu, M. Lu, J. Zhang, Y. Xia, Consistency-guided differential decoding for enhancing semi-supervised medical image segmentation, IEEE Trans. 
+Med. Imaging 44 (1) (2024) 44–56.
+[29] Q. Zeng, Z. Lu, Y. Xie, Y. Xia, Pick: predict and mask for semi-supervised medical image segmentation, Int. J. Comput. Vis. (2025) 1–16.
+[30] Q. Zeng, Y. Xie, Z. Lu, Y. Xia, 2023, Pefat: Boosting semi-supervised medical image classification via pseudo-loss estimation and feature adversarial training, 
+Proceedings of the IEEE/CVF conference on computer vision and pattern recognition, (2023), pp. 15671-15680.
+[31] K. Sohn, D. Berthelot, N. Carlini, Z. Zhang, H. Zhang, C.A. Raffel, E.D. Cubuk, A. Kurakin, C.-L. Li, Fixmatch: simplifying semi-supervised learning with 
+consistency and confidence, Adv. Neural Inf. Process. Syst. 33 (2020) 596–608.
+[32] Q. Zeng, Y. Xie, Z. Lu, M. Lu, Y. Wu, Y. Xia, Segment together: a versatile paradigm for semi-supervised medical image segmentation, IEEE Trans. Med. Imaging 
+(2025).
+[33] Q. Zeng, H. Luo, Z. Lu, Y. Xie, Z. Wang, Y. Zhang, Y. Xia, Harnessing text insights with visual alignment for medical image segmentation, IEEE Trans. Med. 
+Imaging (2025).
+[34] S. Yun, D. Han, S.J. Oh, S. Chun, J. Choe, Y. Yoo, 2019, Cutmix: Regularization strategy to train strong classifiers with localizable features, Proceedings of the 
+IEEE/CVF international conference on computer vision, (2019), pp. 6023-6032.
+[35] M. Sandler, A. Howard, M. Zhu, A. Zhmoginov, L.-C. Chen, 2018, Mobilenetv2: Inverted residuals and linear bottlenecks, Proceedings of the IEEE conference on 
+computer vision and pattern recognition, (2018), pp. 4510-4520.
+[36] F. Isensee, P.F. Jaeger, S.A. Kohl, J. Petersen, K.H. Maier-Hein, nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation, Nat. 
+Methods 18 (2) (2021) 203–211.
+[37] J. Ma, F. Li, B. Wang, 2024, U-mamba: Enhancing long-range dependency for biomedical image segmentation, arXiv preprint arXiv:2401.04722.
+[38] J. Kozeny, 1927, Ueber kapillare leitung des wassers im boden, Sitzungsberichte der Akademie der Wissenschaften in Wien 136 (1927) 271.
+[39] P.C. Carman, Fluid flow through granular beds, Trans. Inst. Chem. Eng. Lond. 15 (1937) 150–156.
+X. Yang et al.                                                                                                                                                                                                           
+Case Studies in Construction Materials 24 (2026) e05903 
+19 
+

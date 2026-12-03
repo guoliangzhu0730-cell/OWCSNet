@@ -1,0 +1,46 @@
+exp     0.7012@1     best_deeplabv3plus_mobilenet_os16_num2.pth     {}
+exp1    0.9068@43    best_deeplabv3plus_mobilenet_os16_num2.pth     {}
+exp2    0.6957@1     best_deeplabv3plus_mobilenet_os16_num2.pth     {}
+exp3    0.9014@46    best_deeplabv3plus_mobilenet_os16_num2.pth     {}
+exp4                 (no best)                                      {}
+exp5    0.7037@1     best_deeplabv3plus_mobilenet_os16_num2.pth     {}
+exp6    0.9026@49    best_deeplabv3plus_mobilenet_os16_num2.pth     {}
+exp7    0.8951@18    best_deeplabv3plus_mobilenet_os16_num2.pth     {}
+exp8    0.9012@20    best_deeplabv3plus_mobilenet_os16_num2.pth     {}
+exp9    0.9105@32    best_deeplabv3plus_mobilenet_os16_num2.pth     {}
+exp10   0.9061@20    best_deeplabv3plus_mobilenet_os16_num2.pth     {}
+exp11   0.9128@34    best_deeplabv3plus_mobilenet_os16_num2.pth     {}
+exp12                (no best)                                      {}
+exp13   0.8417@10    best_deeplabv3plus_mobilenet_os8_num2.pth      {}
+exp14   0.9131@79    best_deeplabv3plus_mobilenet_os16_num2.pth     {}
+exp15   0.9172@77    best_deeplabv3plus_mobilenet_os16_num2.pth     {}
+exp16   0.9183@66    best_deeplabv3plus_mobilenet_os16_num2.pth     {}
+exp17   0.9102@100   best_deeplabv3plus_mobilenet_os16_num2.pth     {}
+exp18   0.8327@89    best_unet_mobilenet_os16_num2.pth              {}
+exp19   0.9129@91    best_unet_mobilenet_os16_num2.pth              {}
+exp20   0.9196@96    best_unet_mobilenet_os16_num2.pth              {}
+exp21   0.8810@90    best_unet_mobilenet_os16_num2.pth              {}
+exp22   0.9183@54    best_unet_mobilenet_os16_num2.pth              {}
+exp23   0.9204@54    best_unet_mobilenet_os16_num2.pth              {}
+exp24   0.9218@81    best_deeplabv3plus_resnet50_os16_num2.pth      {}
+exp25   0.9250@53    best_deeplabv3plus_resnet50_os16_num2.pth      {}
+exp26   0.9223@95    best_deeplabv3plus_resnet50_os16_num2.pth      {}
+exp27   0.8877@84    best_unet_resnet50_os16_num2.pth               {}
+exp28   0.9276@69    best_unet_resnet50_os16_num2.pth               {}
+exp29   0.9258@47    best_unet_resnet50_os16_num2.pth               {}
+exp30   0.8286@84    best_unet_vgg_os16_num2.pth                    {}
+exp31   0.9398@38    best_unet_resnet50_os16_num2.pth               {}
+exp32                (no best)                                      {}
+exp33   0.9297@45    best_unet_resnet50_os16_num2.pth               {}
+exp34   0.8588@4     best_unet_resnet50_os16_num2.pth               {'model': 'unet_resnet50', 'attn': None, 'use_haam': True, 'random_seed': 20260804, 'split_dir': None, 'train_image_set': None, 'epochs': 100}
+exp35   0.9198@93    best_unet_resnet50_os16_num2.pth               {'model': 'unet_resnet50', 'attn': None, 'use_haam': True, 'random_seed': 20260804, 'split_dir': None, 'train_image_set': None, 'epochs': 100}
+exp36   0.9300@73    best_swin_unet_os16_num2.pth                   {'model': 'swin_unet', 'attn': None, 'use_haam': False, 'random_seed': 20260804, 'split_dir': None, 'train_image_set': 'train_split', 'epochs': 100}
+exp37   0.9298@65    best_swin_unet_os16_num2.pth                   {'model': 'swin_unet', 'attn': None, 'use_haam': False, 'random_seed': 20260805, 'split_dir': None, 'train_image_set': 'train_split', 'epochs': 100}
+exp38   0.9302@97    best_unet_resnet50_os16_num2.pth               {'model': 'unet_resnet50', 'attn': None, 'use_haam': True, 'random_seed': 20260805, 'split_dir': None, 'train_image_set': 'train_split', 'epochs': 100}
+exp39   0.8857@84    best_unet_resnet50_os16_num2.pth               {'model': 'unet_resnet50', 'attn': None, 'use_haam': False, 'random_seed': 20260805, 'split_dir': None, 'train_image_set': 'train_split', 'epochs': 100}
+exp40   0.8791@91    best_unet_mobilenet_os16_num2.pth              {'model': 'unet_mobilenet', 'attn': None, 'use_haam': False, 'random_seed': 20260805, 'split_dir': None, 'train_image_set': 'train_split', 'epochs': 100}
+exp41   0.9200@76    best_deeplabv3plus_resnet50_os16_num2.pth      {'model': 'deeplabv3plus_resnet50', 'attn': None, 'use_haam': False, 'random_seed': 20260805, 'split_dir': None, 'train_image_set': 'train_split', 'epochs': 100}
+exp42   0.9307@38    best_unet_resnet50_os16_num2.pth               {'model': 'unet_resnet50', 'attn': 'se', 'use_haam': False, 'random_seed': 20260805, 'split_dir': 'Segmentation', 'train_image_set': 'train_split', 'epochs': 100}
+exp43   0.9317@59    best_unet_resnet50_os16_num2.pth               {'model': 'unet_resnet50', 'attn': 'se', 'use_haam': False, 'random_seed': 20260804, 'split_dir': 'Segmentation', 'train_image_set': 'train_split', 'epochs': 100}
+exp44   0.9269@52    best_unet_resnet50_os16_num2.pth               {'model': 'unet_resnet50', 'attn': 'cbam', 'use_haam': False, 'random_seed': 20260804, 'split_dir': 'Segmentation', 'train_image_set': 'train_split', 'epochs': 100}
+exp45   0.9245@70    best_unet_resnet50_os16_num2.pth               {'model': 'unet_resnet50', 'attn': 'cbam', 'use_haam': False, 'random_seed': 20260805, 'split_dir': 'Segmentation', 'train_image_set': 'train_split', 'epochs': 100}
