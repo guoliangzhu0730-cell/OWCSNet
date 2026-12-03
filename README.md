@@ -101,6 +101,4 @@ python 小论文10predict.py --input <图片或文件夹> \
 ## 3 权重与更多数据
 
 训练权重（约 27.8 GB，exp41–exp80 的 best/last checkpoint）与半监督无标注池未
-随仓库分发，如有需要请通过 GitHub Issues 联系。
-
-论文手稿撰写中，引用前请先联系作者。
+随仓库分发，如有需要请与作者联系。
