@@ -63,9 +63,9 @@ OWCSNet/                       # main code folder (models / training / inference
 ├── predict.py                 # inference entry point (use --model owcsnet)
 ├── predict_pores_red.py       # pore segmentation of external images (red overlay,
 │                              # automatically reproduces the training preprocessing)
-├── validate_qitalunwen.py / control_indomain.py / _ablate2.py / tile_size_test.py
-├── train_fixmatch.py          # FixMatch semi-supervised training (failure-analysis experiments)
-├── eval_pore_iou.py / verify_ckpt_reproduce.py / plot_*.py / count_haam_params.py
+├── eval_pore_iou.py           # validation-set evaluation (mIoU, IoU, PA, MPA, FWIoU)
+├── count_haam_params.py       # HAAM parameter analysis (Table 4 of the manuscript)
+├── train_fixmatch.py          # semi-supervised FixMatch experiment (Table 6, configuration (5))
 └── requirements.txt
 ```
 
