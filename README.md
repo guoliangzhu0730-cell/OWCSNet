@@ -59,8 +59,8 @@ OWCSNet/                       # main code folder (models / training / inference
 │                              # FCN, and SE / CBAM / attention-gate blocks
 ├── utils/                     # data loading (voc), augmentation (ext_transforms),
 │                              # training engine (engine), metrics
-├── 小论文10train.py            # training entry point (SGD poly, 100 epochs, crop 512, batch 8)
-├── 小论文10predict.py          # inference entry point (use --model owcsnet)
+├── train.py                   # training entry point (SGD poly, 100 epochs, crop 512, batch 8)
+├── predict.py                 # inference entry point (use --model owcsnet)
 ├── predict_pores_red.py       # pore segmentation of external images (red overlay,
 │                              # automatically reproduces the training preprocessing)
 ├── validate_qitalunwen.py / control_indomain.py / _ablate2.py / tile_size_test.py
@@ -83,12 +83,12 @@ Dependencies: see requirements.txt (root) or OWCSNet/requirements.txt
 #    (651 tiles; paper split: --split_dir umamba --train_image_set train = 534/117)
 
 # 2) Train OWCSNet (run inside OWCSNet/)
-python 小论文10train.py --model owcsnet --data_root ../dataset \
+python train.py --model owcsnet --data_root ../dataset \
   --split_dir umamba --train_image_set train \
   --num_classes 2 --output_stride 16 --epochs 100 --batch_size 8 --crop_size 512
 
 # 3) Inference (run inside OWCSNet/; checkpoints must be obtained separately, see below)
-python 小论文10predict.py --input <image or folder> \
+python predict.py --input <image or folder> \
   --ckpt run/train/<exp>/weights/best_unet_resnet50_os16_num2.pth \
   --model owcsnet --num_classes 2 --output_stride 16
 ```
