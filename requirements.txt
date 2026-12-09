@@ -1,0 +1,15 @@
+# Core dependencies for OWCSNet (dataset preparation, training, inference, evaluation)
+# Python >= 3.10
+#
+# NOTE: PyTorch itself is not pinned here because the correct build depends on
+# your GPU / CUDA version. Install it from https://pytorch.org/get-started/locally/
+# Examples used by the authors:
+#   torch 2.7.1  + CUDA 12.8  (RTX 50-series GPUs)
+#   torch 2.0.1  + CUDA 11.8  (RTX 30/40-series GPUs)
+
+numpy==1.24.0
+tqdm==4.67.1
+Pillow==10.1.0
+matplotlib==3.7.5
+labelme==5.8.1
+opencv_python==4.10.0.84
