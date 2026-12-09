@@ -2,7 +2,7 @@
 """
 predict_pores_red.py —— 用 OWCSNet 分割孔隙，孔隙用红色显示
 ============================================================
-给 cement_dataset_v3/qitalunwen/ 下的外部论文 SEM 图像用。
+给 dataset/qitalunwen/ 下的外部论文 SEM 图像用。
 
 在 PyCharm 终端里直接运行（不需要任何参数）：
 
@@ -44,7 +44,7 @@ from PIL import Image
 
 # ============================================================ 默认配置
 HERE = Path(__file__).resolve().parent          # ...\OWCSNet
-DATA_ROOT = HERE.parent / "cement_dataset_v3"
+DATA_ROOT = HERE.parent / "dataset"
 DEFAULT_INPUT = DATA_ROOT / "qitalunwen"
 DEFAULT_OUT = DATA_ROOT / "qitalunwen" / "pores_red"
 DEFAULT_CKPT = HERE / "run" / "train" / "exp78" / "weights" / "best_unet_resnet50_os16_num2.pth"

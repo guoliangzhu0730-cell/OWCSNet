@@ -35,7 +35,7 @@ import network  # noqa: E402
 
 # ------------------------------------------------------------------ paths
 OWCSNET = Path(__file__).resolve().parent
-DATA_ROOT = OWCSNET.parent / "cement_dataset_v3"
+DATA_ROOT = OWCSNET.parent / "dataset"
 EXT_DIR = DATA_ROOT / "qitalunwen"
 OUT_DIR = EXT_DIR / "owcsnet_validation"
 

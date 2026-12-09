@@ -292,10 +292,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     # ---------------- 训练超参数（按 epoch） ----------------
     parser.add_argument("--data_root", type=str,
-                        default=r"D:\MachineLearning\Deeplearning\水泥图像分割数据集\cement_dataset_v3",
+                        default=r"D:\MachineLearning\Deeplearning\水泥图像分割数据集\dataset",
                         help="数据集根目录路径")
     parser.add_argument("--image_subdir", type=str, default="normal",
-                        help="JPEGImages 下的子目录 (cement_dataset_v3 用 normal/)")
+                        help="JPEGImages 下的子目录 (dataset 用 normal/)")
     parser.add_argument("--train_image_set", type=str, default="train_split",
                         help="训练集 split 文件名 (不含 .txt). 默认 train_split (519 v0). "
                              "论文 c) 实验用 train_all (3255 v0+v1-v4)")

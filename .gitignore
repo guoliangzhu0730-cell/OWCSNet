@@ -1,80 +1,62 @@
 # ============================================================
-# 白名单式 .gitignore：默认忽略根目录所有内容，仅放行下面列出的条目
-# 这样可防止误提交 27.8GB 的训练权重、他人的论文图像、论文手稿等
+# Whitelist-style .gitignore: ignore everything at the repository root by
+# default and only allow the items listed below. This prevents accidental
+# commits of training weights, manuscript drafts, and third-party images.
 # ============================================================
 
 /*
 !/.gitignore
 !/README.md
+!/LICENSE
+!/requirements.txt
 
-# ---- 主代码 ----
+# ---- Main code ----
 !/OWCSNet/
 
-# ---- 数据集构建脚本（根目录）----
-!/prepare_dataset.py
-!/dataset.py
-!/config.py
-!/gen_train_no_leak.py
-!/gen_unlabeled_json.py
-!/label_unlabeled.py
-!/test.py
-
-# ---- 数据与数据集 ----
-!/raw_images/
-!/cement_dataset_v3/
+# ---- Dataset ----
+!/dataset/
 
 # ============================================================
-# 放行目录内部的再排除
+# Re-exclusions inside allowed directories
 # ============================================================
 
-# 训练产物与权重（约 27.8 GB，不入库）
+# Training outputs and checkpoints (~27.8 GB, not distributed)
 OWCSNet/run/
-# 论文图与预测可视化（用户要求仓库只保留代码）
+# Paper figures and prediction visualizations
 OWCSNet/figures/
 *.pth
 *.pt
 *.ckpt
 *.rar
 
-# Python 产物
+# Python artifacts
 __pycache__/
 *.pyc
 *.pyo
 .idea/
 .vscode/
 
-# cement_dataset_v3 中不入库的部分
-# - unlabeled/: 2604 张离线增强副本，可由 prepare_dataset.py 重新生成
-# - SegmentationClassVis/: 可视化冗余
-# - SegmentationClass 中增强副本的 mask：只保留 651 个 v0_orig（与核心标注集对应）
-# - qitalunwen*/: 他人论文图像（版权原因不入库）
-cement_dataset_v3/JPEGImages/unlabeled/
-cement_dataset_v3/SegmentationClassVis/
-cement_dataset_v3/SegmentationClass/*
-!cement_dataset_v3/SegmentationClass/*_v0_orig.png
-cement_dataset_v3/qitalunwen/
-cement_dataset_v3/qitalunwen_batch2/
+# Parts of dataset/ not included in the repository
+# - unlabeled/: 2,604 offline-augmented copies (semi-supervised experiment)
+# - SegmentationClassVis/: redundant visualizations
+# - augmented-copy masks: only the 651 v0_orig masks are kept (core annotation set)
+# - qitalunwen*/: images taken from other papers (copyright)
+dataset/JPEGImages/unlabeled/
+dataset/SegmentationClassVis/
+dataset/SegmentationClass/*
+!dataset/SegmentationClass/*_v0_orig.png
+dataset/qitalunwen/
+dataset/qitalunwen_batch2/
 
-# qfnet 划分不再入库（用户要求；本地文件保留）
-cement_dataset_v3/ImageSets/qfnet/
+# qfnet split no longer included
+dataset/ImageSets/qfnet/
 
-# normal 下混入的论文图源文件（docx/ai/emf/opju 等）
-cement_dataset_v3/JPEGImages/normal/小论文10/
+# Non-dataset source files mixed into normal/ (docx/ai/emf/opju, etc.)
+dataset/JPEGImages/normal/小论文10/
 
-# 论文草稿（用户选择不入库；owcsnet-proof 下的技术笔记保留）
-owcsnet-proof/论文重写/
-owcsnet-proof/paper_results_section.md
-
-# 临时与日志
+# Temporary files and logs
 *.log
 *.tmp
 _thumbs*.db
 desktop.ini
-
-# Word 锁文件与 raw_images 目录中的非 TIFF 杂项
 ~$*
-raw_images/**/*.docx
-
-# ---- Journal submission requirements ----
-!/LICENSE
-!/requirements.txt

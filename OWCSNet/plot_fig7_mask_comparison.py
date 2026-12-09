@@ -47,7 +47,7 @@ sys.path.insert(0, str(HERE))
 import network
 from predict import _torch_load_compat, strip_module_prefix, preprocess_pil
 
-DATA_ROOT = Path(r"D:\MachineLearning\Deeplearning\水泥图像分割数据集\cement_dataset_v3")
+DATA_ROOT = Path(r"D:\MachineLearning\Deeplearning\水泥图像分割数据集\dataset")
 JPEG_DIR = DATA_ROOT / "JPEGImages" / "normal"
 MASK_DIR = DATA_ROOT / "SegmentationClass"
 SPLIT_DIR = DATA_ROOT / "ImageSets" / "Segmentation"

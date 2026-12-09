@@ -127,7 +127,7 @@ def get_dataset(opts):
 
     # --------- 数据集对象 ----------
     # 注意：这里仍使用 VOCSegmentation 类（VOC 格式的 Dataset 实现）
-    # cement_dataset_v3: 图像在 JPEGImages/normal/ 子目录, split 用 train_split.txt/val.txt
+    # dataset: 图像在 JPEGImages/normal/ 子目录, split 用 train_split.txt/val.txt
     #
     # 论文 c) 实验 (全量监督): train_image_set="train_all" (3255 张),
     #   train_image_subdir="normal,unlabeled" (图像分布在两个子目录)

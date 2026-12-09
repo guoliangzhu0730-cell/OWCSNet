@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 from PIL import Image
 
 OW = Path(r"D:\MachineLearning\Deeplearning\水泥图像分割数据集\OWCSNet")
-VAL = OW.parent / "cement_dataset_v3" / "qitalunwen" / "owcsnet_validation"
+VAL = OW.parent / "dataset" / "qitalunwen" / "owcsnet_validation"
 FIG = VAL / "figures"
 FIG.mkdir(exist_ok=True)
 

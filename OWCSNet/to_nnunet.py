@@ -1,7 +1,7 @@
 # to_nnunet.py
 # -*- coding: utf-8 -*-
 """
-cement_dataset_v3  ->  nnU-Net v2 raw 格式 (2D, 单通道 PNG).
+dataset  ->  nnU-Net v2 raw 格式 (2D, 单通道 PNG).
 
 用于在 Linux/WSL2 上跑 nnU-Net 与 U-Mamba 基线, 与本文其余模型对比.
 
@@ -33,7 +33,7 @@ import sys
 
 DATA_ROOT = os.path.join(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-    "cement_dataset_v3",
+    "dataset",
 )
 
 SPLIT_FILES = {

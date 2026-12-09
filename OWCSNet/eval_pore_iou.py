@@ -171,7 +171,7 @@ if __name__ == "__main__":
     ap.add_argument("--val_batch_size", type=int, default=1)
     ap.add_argument("--pore_class", type=int, default=1)
     ap.add_argument("--data_root", type=str,
-                    default=r"D:\MachineLearning\Deeplearning\水泥图像分割数据集\cement_dataset_v3")
+                    default=r"D:\MachineLearning\Deeplearning\水泥图像分割数据集\dataset")
     ap.add_argument("--split_dir", type=str, default="umamba",
                     help="ImageSets 下的划分子目录. umamba = 母图级划分 (534/117, 无泄漏, "
                          "全文口径); Segmentation = 旧的图块级随机划分 (519/132, 有母图级泄漏)")

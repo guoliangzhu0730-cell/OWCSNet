@@ -360,11 +360,11 @@ if __name__ == "__main__":
 
     # --- 数据 ---
     parser.add_argument("--data_root", type=str,
-                        default=r"D:\MachineLearning\Deeplearning\水泥图像分割数据集\cement_dataset_v3")
+                        default=r"D:\MachineLearning\Deeplearning\水泥图像分割数据集\dataset")
     parser.add_argument("--image_subdir", type=str, default="normal",
-                        help="JPEGImages 下的有标注图子目录 (cement_dataset_v3 用 normal/)")
+                        help="JPEGImages 下的有标注图子目录 (dataset 用 normal/)")
     parser.add_argument("--unlabeled_subdir", type=str, default="unlabeled",
-                        help="JPEGImages 下的无标注图子目录 (cement_dataset_v3 用 unlabeled/)")
+                        help="JPEGImages 下的无标注图子目录 (dataset 用 unlabeled/)")
     parser.add_argument("--unlabeled_list", type=str, default="",
                         help="ImageSets/Segmentation 下的无标注列表名 (不含 .txt)。"
                              "留空=扫全目录(2604 张, 含 val 来源增强副本, 有泄漏)；"

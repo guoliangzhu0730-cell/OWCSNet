@@ -21,7 +21,7 @@ import torch
 from PIL import Image
 
 OW = Path(r"D:\MachineLearning\Deeplearning\水泥图像分割数据集\OWCSNet")
-DATA = OW.parent / "cement_dataset_v3"
+DATA = OW.parent / "dataset"
 OUT = DATA / "qitalunwen" / "owcsnet_validation"
 OUT.mkdir(parents=True, exist_ok=True)
 sys.path.insert(0, str(OW))

@@ -38,7 +38,7 @@ from predict import (
 )
 
 # ---------------- 配置 ----------------
-DATA_ROOT = Path(r"D:\MachineLearning\Deeplearning\水泥图像分割数据集\cement_dataset_v3")
+DATA_ROOT = Path(r"D:\MachineLearning\Deeplearning\水泥图像分割数据集\dataset")
 JPEG_DIR = DATA_ROOT / "JPEGImages" / "normal"
 MASK_DIR = DATA_ROOT / "SegmentationClass"
 FIG_OUT = HERE / "figures" / "fig5_segmentation_visualization.png"

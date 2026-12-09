@@ -79,7 +79,7 @@ if __name__ == "__main__":
     p.add_argument("--exp", required=True)
     p.add_argument("--attn", required=True, choices=["none", "haam"])
     p.add_argument("--data_root", type=str,
-                   default=r"D:\MachineLearning\Deeplearning\水泥图像分割数据集\cement_dataset_v3")
+                   default=r"D:\MachineLearning\Deeplearning\水泥图像分割数据集\dataset")
     p.add_argument("--split_dir", type=str, default="Segmentation")
     p.add_argument("--image_subdir", type=str, default="normal")
     a = p.parse_args()

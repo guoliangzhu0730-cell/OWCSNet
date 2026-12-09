@@ -4,7 +4,7 @@
 FixMatch 半监督学习的数据工具.
 
 包含:
-  - UnlabeledDataset: 加载 cement_dataset_v3/JPEGImages/unlabeled/ 下的无标注图
+  - UnlabeledDataset: 加载 dataset/JPEGImages/unlabeled/ 下的无标注图
   - FixMatchTransform: 对同一张图生成 (weak, strong) 两个版本
       * weak  = 随机缩放 + 裁剪 + 翻转 + ToTensor + Normalize (生成伪标签)
       * strong = weak 的空间变换 + ColorJitter (额外颜色扰动, 训练一致性)
@@ -76,7 +76,7 @@ class UnlabeledDataset(data.Dataset):
     """
     无标注数据集: 加载 JPEGImages/<image_subdir>/ 下所有图, 返回 (weak, strong) 对.
 
-    默认 image_subdir='unlabeled', 对应 cement_dataset_v3 的 2604 张无标注图.
+    默认 image_subdir='unlabeled', 对应 dataset 的 2604 张无标注图.
     """
 
     IMG_EXTS = (".jpg", ".jpeg", ".png", ".bmp", ".tif", ".tiff", ".webp")
